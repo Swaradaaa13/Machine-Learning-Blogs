@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Swarada’s ML Notebook</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2233;--mu:#677089;--ac:#6c5ce7;--ac2:#00b4d8;--bd:#e4e7f2;--cb:#12172b;--cf:#d6e2ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1120;--card:#171b30;--tx:#e8ebf8;--mu:#97a0c0;--bd:#262c4a;--cb:#0a0d1a}}
+:root[data-theme="dark"]{--bg:#0e1120;--card:#171b30;--tx:#e8ebf8;--mu:#97a0c0;--bd:#262c4a;--cb:#0a0d1a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15.5px/1.75 Poppins,Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{display:flex;min-height:100vh}
+nav{width:250px;flex:none;padding:24px 16px;border-right:1px solid var(--bd);position:sticky;top:0;height:100vh;overflow:auto;background:var(--card)}
+nav h1{font-size:1.2rem;margin:0 0 4px;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav p{color:var(--mu);font-size:.8rem;margin:0 0 16px}
+nav a{display:flex;gap:10px;align-items:center;padding:10px 12px;margin:3px 0;border-radius:10px;color:var(--tx);text-decoration:none;font-size:.92rem;cursor:pointer}
+nav a:hover{background:var(--bg)}nav a.on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+main{flex:1;min-width:0;max-width:880px;margin:0 auto;padding:32px 24px 80px}
+.hero{border-radius:22px;padding:34px 28px;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));margin-bottom:24px}
+.hero small{opacity:.85;letter-spacing:.1em;text-transform:uppercase}.hero h2{margin:6px 0 4px;font-size:2rem;line-height:1.2}.hero p{margin:0;opacity:.92}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px 22px;margin:14px 0}
+section h3{margin:0 0 8px;font-size:1.05rem;display:flex;gap:8px;align-items:center}
+section h3 i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;background:var(--bg);border-radius:9px}
+section p{margin:0;color:var(--tx)}
+.fm{font:1.05rem/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border-left:4px solid var(--ac);padding:12px 14px;border-radius:8px;overflow-x:auto;white-space:pre}
+pre{margin:0;background:var(--cb);color:var(--cf);padding:16px;border-radius:12px;overflow-x:auto;font:.85rem/1.55 ui-monospace,Menlo,Consolas,monospace}
+.out{border-left:4px solid #2ecc71}
+.bar{display:flex;gap:8px;margin-top:6px}.bar span{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.two h4{margin:0 0 6px}ul{margin:0;padding-left:20px}li{margin:4px 0}.pro h4{color:#27ae60}.con h4{color:#e74c3c}.ctl{margin:10px 0}.ctl input{width:100%;accent-color:var(--ac)}#dout p{margin:8px 0 0;font-size:1.05rem}.qq{margin:10px 0}.qq button{display:block;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}.qq button.ok{background:#2ecc7133;border-color:#2ecc71}.qq button.no{background:#e74c3c33;border-color:#e74c3c}.dn{display:block;width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;font:inherit;color:#fff;cursor:pointer;background:#2ecc71}.dn.on{background:var(--mu)}nav a[data-d='✓']::after{content:'✓';margin-left:auto;color:#2ecc71}.th{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:20;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:1.1rem}.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.pn button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--ac),var(--ac2))}footer{text-align:center;padding:22px 16px;border-top:1px solid var(--bd);background:var(--card);color:var(--mu);font-size:.9rem}footer b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1rem}.hero h2,nav h1{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-weight:700}.hero h2{font-size:2.2rem}nav h1{font-size:1.4rem;line-height:1.25}section h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;font-size:1.05rem}.cover{position:relative;border-radius:18px;padding:46px 34px 38px 74px;background:repeating-linear-gradient(var(--card) 0 31px,var(--bd) 31px 32px);border:1px solid var(--bd);box-shadow:0 10px 30px #00000022;margin-bottom:26px;overflow:hidden}.cover:before{content:'';position:absolute;left:52px;top:0;bottom:0;width:2px;background:#e74c3c88}.cover:after{content:'';position:absolute;left:14px;top:16px;bottom:16px;width:16px;background:radial-gradient(circle,var(--bg) 5px,var(--mu) 6px,transparent 7px) 0 0/16px 38px repeat-y}.cover small{color:var(--mu);letter-spacing:.14em;text-transform:uppercase}.cover h1{font:800 3.6rem/1.1 'Playfair Display',Georgia,serif;margin:8px 0;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}.by{font:700 1.9rem Caveat,'Segoe Script',cursive;color:var(--ac);margin:0}.tag{color:var(--mu);margin:6px 0 0}.toc{font:700 1.9rem 'Playfair Display',Georgia,serif;margin:22px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.note{position:relative;display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px 16px 16px 54px;cursor:pointer;transition:.2s;box-shadow:0 3px 0 var(--bd)}.note:hover{transform:translateY(-3px) rotate(-.4deg);border-color:var(--ac)}.no{position:absolute;left:12px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700}.note b{display:block;font-size:1.05rem}.note em{display:block;color:var(--mu);font-style:normal;font-size:.85rem;margin:2px 0 8px}.chip{font-size:.72rem;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--ac);border:1px solid var(--bd)}.how p{color:var(--mu)}@media(max-width:800px){.cover{padding:34px 18px 28px 56px}.cover:before{left:40px}.cover h1{font-size:2.5rem}}ol{margin:10px 0;padding-left:22px}ol li{margin:6px 0}section p+p{margin-top:10px}.sw{background:var(--bg);border-left:4px solid var(--ac2);padding:10px 14px;border-radius:8px}.cap{text-align:center;color:var(--mu);font-size:.85rem;margin-top:6px}
+@media(max-width:800px){.wrap{display:block}nav{width:auto;height:auto;position:static;display:flex;gap:6px;overflow-x:auto;padding:12px;border-right:0;border-bottom:1px solid var(--bd)}nav h1,nav p{display:none}nav a{white-space:nowrap}main{padding:20px 14px 60px}.two{grid-template-columns:1fr}.hero h2{font-size:1.5rem}}
+</style></head><body>
+<div class="wrap"><nav id="nav"><h1>🧠 My ML Notebook</h1><p>my study notes on machine learning</p></nav><main id="main"></main></div>
+<footer>© 2026 <b>Swarada’s ML Notebook</b> · Machine Learning Concepts</footer>
+<script>
+const T=[
+{id:"linear",ic:"📈",n:"Linear Regression",t:"Predict a number by fitting a straight line",
+w:`Linear regression is a supervised learning algorithm that finds the best straight line (or plane) describing how a numeric target depends on one or more input features.`,
+h:`You give it past data (inputs X and known outputs y). It learns a slope and intercept by minimising the squared error, then uses the line to predict y for new inputs.`,
+p:`Price prediction, sales forecasting, trend analysis, risk scoring, economics and healthcare (e.g. blood pressure vs age).`,
+u:`Imagine a scatter plot of study hours vs marks. Draw one line through the dots so the total gap between the line and the dots is as small as possible. That line is the model: more hours → higher marks.`,
+f:`y = b0 + b1·x          (simple)
+y = b0 + b1·x1 + ... + bn·xn   (multiple)
+Loss (MSE) = (1/m) Σ (y − ŷ)²`,
+r:`A real-estate website estimates a flat’s price in Mumbai from its area in sq. ft., number of bedrooms and distance from the station.`,
+e:`Hours studied: 1,2,3,4,5 → Marks: 35,45,50,62,70. Predict marks for 6 hours.`,
+c:`import numpy as np
+from sklearn.linear_model import LinearRegression
+X = np.array([[1],[2],[3],[4],[5]])
+y = np.array([35,45,50,62,70])
+m = LinearRegression().fit(X, y)
+print("Slope:", round(m.coef_[0],2))
+print("Intercept:", round(m.intercept_,2))
+print("6 hrs ->", round(m.predict([[6]])[0],1))`,
+o:`Slope: 8.5
+Intercept: 26.7
+6 hrs -> 77.7`,
+k:`Linear regression is simple, fast and easy to interpret. It works best when the relationship is roughly linear; it is sensitive to outliers.`},
+{id:"logistic",ic:"🎯",n:"Logistic Regression",t:"Predict a yes/no outcome with probabilities",
+w:`Despite the name, logistic regression is a classification algorithm. It predicts the probability that an item belongs to a class (e.g. spam or not spam).`,
+h:`It computes a weighted sum of features, then squeezes it through the sigmoid function to get a probability between 0 and 1. A threshold (usually 0.5) turns it into a class.`,
+p:`Spam detection, disease diagnosis, loan default, customer churn, click prediction.`,
+u:`Linear regression can output −5 or 300, which makes no sense as a probability. The S-shaped sigmoid curve bends that output into the 0–1 range: low score → near 0, high score → near 1.`,
+f:`z = b0 + b1·x1 + ... + bn·xn
+P(y=1) = 1 / (1 + e^(−z))
+Loss = −[ y·log(p) + (1−y)·log(1−p) ]`,
+r:`A bank checks whether a customer will repay a loan using income, age and credit score. Output: 82% chance of repayment → approve.`,
+e:`Hours studied vs Pass(1)/Fail(0): 1→0, 2→0, 3→0, 4→1, 5→1, 6→1. Will 3.5 hours pass?`,
+c:`import numpy as np
+from sklearn.linear_model import LogisticRegression
+X = np.array([[1],[2],[3],[4],[5],[6]])
+y = np.array([0,0,0,1,1,1])
+m = LogisticRegression().fit(X, y)
+print("P(pass | 3.5h):", round(m.predict_proba([[3.5]])[0][1],2))
+print("Class:", m.predict([[3.5]])[0])`,
+o:`P(pass | 3.5h): 0.5
+Class: 1`,
+k:`Logistic regression is a strong, interpretable baseline for binary classification and gives calibrated probabilities. It assumes a linear decision boundary.`},
+{id:"tree",ic:"🌳",n:"Decision Tree",t:"A flowchart of if-else questions",
+w:`A decision tree is a supervised model that splits data using a series of yes/no questions on features until it reaches a prediction (leaf). It handles both classification and regression.`,
+h:`At each node it picks the feature and threshold that best separates the classes (highest information gain / lowest Gini impurity), and repeats on each branch until a stopping rule is met.`,
+p:`Credit approval, medical diagnosis, customer segmentation, fraud rules, and as the building block of Random Forest and XGBoost.`,
+u:`Think of the game “20 Questions”. Each question (Is Age &gt; 30?) cuts the possibilities in half. A good tree asks the most informative questions first.`,
+f:`Gini = 1 − Σ pᵢ²
+Entropy = − Σ pᵢ · log₂(pᵢ)
+Information Gain = Entropy(parent) − Σ (nₖ/n)·Entropy(childₖ)`,
+r:`A hospital triages patients: “Fever &gt; 38°C?” → “Cough?” → “Travel history?” → suggests the likely illness or test.`,
+e:`Predict if a person buys a phone using [Age, Salary]. Young + high salary → Buy.`,
+c:`from sklearn.tree import DecisionTreeClassifier, export_text
+X = [[22,50],[25,80],[47,30],[52,90],[46,40],[56,60]]   # age, salary(k)
+y = [1,1,0,1,0,1]
+t = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X, y)
+print(export_text(t, feature_names=["age","salary"]))
+print("Predict [30,70]:", t.predict([[30,70]])[0])`,
+o:`|--- salary <= 55.00
+|   |--- class: 0
+|--- salary >  55.00
+|   |--- class: 1
+Predict [30,70]: 1`,
+k:`Trees are easy to read and need little data prep, but a deep tree overfits. Limit depth or use ensembles for better accuracy.`},
+{id:"knn",ic:"📍",n:"K Nearest Neighbors",t:"You are like your closest neighbours",
+w:`KNN is a simple, lazy algorithm that classifies (or predicts) a new point by looking at the K most similar training points and taking a majority vote (or average).`,
+h:`It stores all the data. For a new point it measures distance to every stored point, picks the K closest, and lets them vote.`,
+p:`Recommendation systems, handwriting recognition, anomaly detection, image classification, medical similarity search.`,
+u:`If you move to a new neighbourhood and 4 of your 5 closest neighbours are cricket fans, you are probably one too. Always scale features first so one big-valued feature does not dominate.`,
+f:`Euclidean distance d(a,b) = √( Σ (aᵢ − bᵢ)² )
+Prediction = majority class of the K nearest points`,
+r:`Netflix suggests a movie because users with tastes similar to yours rated it highly.`,
+e:`Fruits by [weight g, sweetness]. Classify a new fruit [160, 7] with K=3.`,
+c:`from sklearn.neighbors import KNeighborsClassifier
+X = [[150,5],[170,6],[140,4],[300,9],[320,8],[310,9]]
+y = ["apple","apple","apple","mango","mango","mango"]
+m = KNeighborsClassifier(n_neighbors=3).fit(X, y)
+print(m.predict([[160,7]])[0])
+print(m.predict([[305,8]])[0])`,
+o:`apple
+mango`,
+k:`KNN is intuitive with no training step, but prediction is slow on big data and sensitive to feature scale and the choice of K.`},
+{id:"kmeans",ic:"🔵",n:"K-Means Clustering",t:"Group unlabeled data into K clusters",
+w:`K-Means is an unsupervised algorithm that splits data into K groups so that points in a group are close to their group centre (centroid).`,
+h:`1) Pick K random centroids. 2) Assign each point to the nearest centroid. 3) Move each centroid to the mean of its points. 4) Repeat until nothing changes.`,
+p:`Customer segmentation, image compression, market research, document grouping, anomaly detection.`,
+u:`Imagine placing 3 pizza shops in a city so every home is close to one. Each shop serves the homes nearest to it; shops shift to the centre of their customers until the layout settles. Choose K with the elbow method.`,
+f:`Objective (WCSS) = Σₖ Σ_{x∈Cₖ} ‖x − μₖ‖²
+μₖ = (1/|Cₖ|) Σ x`,
+r:`A mall groups shoppers by annual income and spending score to target “high income, high spend” customers with premium offers.`,
+e:`Six customers [income k, score] split into 2 groups.`,
+c:`from sklearn.cluster import KMeans
+X = [[15,20],[16,25],[18,22],[80,85],[85,90],[78,88]]
+km = KMeans(n_clusters=2, n_init=10, random_state=0).fit(X)
+print("Labels:", km.labels_)
+print("Centers:", km.cluster_centers_.round(1))`,
+o:`Labels: [0 0 0 1 1 1]
+Centers: [[16.3 22.3]
+ [81.  87.7]]`,
+k:`K-Means is fast and scalable, but you must choose K and it prefers round, similarly sized clusters. Run it several times to avoid bad starts.`},
+{id:"hier",ic:"🧬",n:"Hierarchical Clustering",t:"Build a family tree of clusters",
+w:`Hierarchical clustering builds a tree (dendrogram) of nested clusters without needing K in advance. The common type, agglomerative, merges the closest clusters step by step.`,
+h:`Start with every point as its own cluster, repeatedly merge the two closest clusters, and stop at one big cluster. Cut the dendrogram at a height to get the clusters you want.`,
+p:`Gene/biology taxonomy, document organisation, social network analysis, customer hierarchy.`,
+u:`Like a family tree: siblings join first, then cousins, then the whole clan. The height of a merge shows how different the groups were.`,
+f:`Single link: d(A,B) = min d(a,b)
+Complete link: d(A,B) = max d(a,b)
+Average link: d(A,B) = mean d(a,b)
+Ward: merge that minimises the variance increase`,
+r:`Biologists group animal species by DNA similarity to draw an evolutionary tree.`,
+e:`Cluster 5 points into 2 groups with Ward linkage.`,
+c:`from sklearn.cluster import AgglomerativeClustering
+X = [[1,2],[2,2],[1,3],[8,8],[9,8]]
+m = AgglomerativeClustering(n_clusters=2, linkage="ward").fit(X)
+print(m.labels_)
+# dendrogram: scipy.cluster.hierarchy.dendrogram(linkage(X,"ward"))`,
+o:`[0 0 0 1 1]`,
+k:`Great for exploring structure and needs no K up front, but it is slow on large datasets (O(n²) memory) and merges cannot be undone.`},
+{id:"pca",ic:"🗜️",n:"PCA",t:"Shrink many features into a few key ones",
+w:`Principal Component Analysis is an unsupervised technique that reduces the number of features while keeping as much information (variance) as possible.`,
+h:`It centres the data, finds new perpendicular axes (principal components) along which the data varies most, and projects the data onto the top few.`,
+p:`Data visualisation, noise removal, image compression, speeding up models, face recognition (eigenfaces).`,
+u:`A 3D object casts a shadow on a wall. Choose the angle where the shadow keeps the most detail: that is PC1. Always standardise features first.`,
+f:`Covariance matrix C = (1/(n−1)) XᵀX
+C·v = λ·v   (eigenvectors v = components, eigenvalues λ = variance)
+Explained ratio = λᵢ / Σ λ`,
+r:`A bank has 100 columns per customer. PCA cuts them to 10 components so the model trains faster with little accuracy loss.`,
+e:`Reduce the 4-feature Iris dataset to 2 components.`,
+c:`from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+X = StandardScaler().fit_transform(load_iris().data)
+p = PCA(n_components=2).fit(X)
+print("Shape:", p.transform(X).shape)
+print("Variance kept:", p.explained_variance_ratio_.round(2))`,
+o:`Shape: (150, 2)
+Variance kept: [0.73 0.23]`,
+k:`Two components keep about 96% of Iris variance. PCA simplifies data, but components are harder to interpret than original features.`},
+{id:"apriori",ic:"🛒",n:"Association Rule Learning",t:"Find items that are bought together",
+w:`Association rule learning finds interesting “if A then B” relationships in transaction data. Apriori is the classic algorithm.`,
+h:`It finds itemsets that appear often (minimum support), then builds rules from them and keeps those with high confidence and lift.`,
+p:`Market-basket analysis, product recommendations, store layout, web usage mining, medical co-occurrence.`,
+u:`If people who buy bread also tend to buy butter, place them close. Lift &gt; 1 means the items go together more than by chance.`,
+f:`Support(A→B) = P(A and B)
+Confidence(A→B) = P(A and B) / P(A)
+Lift(A→B) = Confidence / P(B)`,
+r:`A supermarket finds that customers who buy chips and soda often buy chocolate, so it runs a combo offer.`,
+e:`4 baskets: {bread,butter}, {bread,milk}, {bread,butter,milk}, {milk}.`,
+c:`import pandas as pd
+from mlxtend.frequent_patterns import apriori, association_rules
+df = pd.DataFrame({"bread":[1,1,1,0],"butter":[1,0,1,0],"milk":[0,1,1,1]}).astype(bool)
+fi = apriori(df, min_support=0.5, use_colnames=True)
+r = association_rules(fi, metric="confidence", min_threshold=0.6)
+print(r[["antecedents","consequents","support","confidence","lift"]])`,
+o:`  antecedents consequents  support  confidence  lift
+0    (butter)     (bread)      0.5         1.0  1.33
+1     (bread)    (butter)      0.5      0.667  1.33`,
+k:`Association rules reveal hidden buying patterns and are easy to explain. Too low a support threshold produces a flood of rules, so tune it carefully.`}
+];
+const S=[["w","📖","What it is"],["h","⚙️","How it is used"],["p","📍","Where it is used"],["u","💡","Understanding"],["f","➗","Formula"],["r","🌍","Real life example"],["e","🧪","Example"],["c","🐍","Python code"],["o","🖥️","Output"],["k","✅","Conclusion"]];
+S.splice(0,S.length,["w","✨","The Big Idea"],["h","🛠️","How Does It Work?"],["p","🌐","Applications"],["u","💡","Think of It Like This"],["f","📐","The Math Behind It"],["r","🏙️","Real-Life Example"],["e","🔢","Let’s Try a Small Example"],["c","💻","Python Code"],["o","📟","What You’ll See (Output)"],["k","🏁","Key Takeaway"]);
+const X={
+linear:{cap:`Dots are data, the line is the model, the orange dot is the 6-hour prediction.`,pr:[`Very easy to understand and explain`,`Trains in milliseconds`,`Coefficients show each feature’s effect`],co:[`Assumes a straight-line relationship`,`Outliers can pull the line badly`,`Struggles when features are highly correlated`],ti:[`Check residuals: they should look random`,`Scale features and remove outliers first`,`Use Ridge or Lasso to avoid overfitting`,`Metrics: R², MAE, RMSE`]},
+logistic:{cap:`The S-curve turns any score into a probability between 0 and 1.`,pr:[`Gives probabilities, not just labels`,`Fast, robust baseline`,`Coefficients are interpretable (odds ratios)`],co:[`Only a linear decision boundary`,`Weak on complex patterns`,`Needs care with imbalanced classes`],ti:[`Scale features for faster convergence`,`Tune the threshold, not just 0.5`,`Metrics: accuracy, precision, recall, F1, ROC-AUC`,`Use class_weight for imbalanced data`]},
+tree:{cap:`Each split (dashed line) separates the classes a little more.`,pr:[`Reads like a flowchart`,`No scaling needed`,`Handles numbers and categories`],co:[`Overfits easily when deep`,`Small data changes can change the tree`,`Single trees are less accurate than ensembles`],ti:[`Limit max_depth and min_samples_leaf`,`Use feature_importances_ to see what matters`,`Upgrade to Random Forest or XGBoost`,`Plot it with plot_tree`]},
+knn:{cap:`The new orange point copies the majority of its 3 nearest neighbours.`,pr:[`No training phase`,`Simple and intuitive`,`Works for classification and regression`],co:[`Slow with big datasets`,`Hurt by irrelevant features`,`Needs feature scaling`],ti:[`Try odd K values (3, 5, 7)`,`Use cross-validation to choose K`,`Always scale features first`,`Reduce dimensions with PCA for speed`]},
+kmeans:{cap:`Two clusters with their centroids (orange rings).`,pr:[`Fast and scalable`,`Easy to implement`,`Works well on round clusters`],co:[`You must choose K`,`Sensitive to outliers and initial centroids`,`Fails on odd-shaped clusters`],ti:[`Use the elbow method or silhouette score to pick K`,`Scale features first`,`Use k-means++ initialisation (default)`,`Run with several n_init values`]},
+hier:{cap:`Clusters form by merging the closest groups (dashed outlines).`,pr:[`No need to fix K in advance`,`Dendrogram shows the full structure`,`Works with any distance measure`],co:[`Slow on large data`,`Merges can’t be undone`,`Sensitive to noise and linkage choice`],ti:[`Try Ward linkage first`,`Cut the dendrogram where the vertical gap is biggest`,`Scale features before clustering`,`Use for small to medium datasets`]},
+pca:{cap:`The orange axis (PC1) captures the most spread; the blue one (PC2) captures the rest.`,pr:[`Removes redundant features`,`Speeds up models`,`Helps visualise high-dimensional data`],co:[`Components are hard to interpret`,`Only captures linear patterns`,`Sensitive to scaling`],ti:[`Standardise data first`,`Keep components covering about 95% variance`,`Plot the cumulative explained variance`,`Fit PCA on training data only`]},
+apriori:{cap:`Support, confidence and lift of the rule butter → bread.`,pr:[`Easy to explain to business teams`,`Finds unexpected patterns`,`Needs no labels`],co:[`Slow with many items`,`Creates huge numbers of rules`,`Only works on categorical or basket data`],ti:[`Start with a high min_support, then lower it`,`Sort rules by lift, not only confidence`,`Try FP-Growth for faster mining`,`Remove very common items such as bags`]}};
+function G(k){const s=[],A="var(--ac)",B="var(--ac2)",O="#f39c12";
+const P=(x,y,c,r=5)=>s.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`);
+const L=(a,b,c,d,col="var(--tx)",w=2,da="")=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${da}"/>`);
+const R=(x,y,r,col,da="")=>s.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="${da}"/>`);
+const T=(x,y,t)=>s.push(`<text x="${x}" y="${y}" font-size="12" fill="var(--mu)" text-anchor="middle">${t}</text>`);
+L(30,200,400,200,"var(--mu)",1);L(30,20,30,200,"var(--mu)",1);
+const c1=[[60,150],[75,170],[90,155],[70,135],[85,175]],c2=[[300,60],[320,80],[340,55],[310,40],[335,85]];
+if(k=="linear"){[[1,35],[2,45],[3,50],[4,62],[5,70]].forEach(([x,y])=>P(30+x*55,200-y*2,A));L(30,147,360,45,B,3);P(360,45,O,8);T(215,222,"Hours studied");T(14,110,"Marks")}
+if(k=="logistic"){let d="";for(let x=0;x<=7;x+=.2){const p=1/(1+Math.exp(-(x-3.5)*1.6));d+=(d?"L":"M")+(30+x*52)+" "+(200-p*160)}s.push(`<path d="${d}" fill="none" stroke="${B}" stroke-width="3"/>`);[1,2,3].forEach(x=>P(30+x*52,200,A));[4,5,6].forEach(x=>P(30+x*52,40,A));L(30,120,394,120,O,1.5,"5 4");T(215,222,"Hours studied");T(400,115,"0.5")}
+if(k=="tree"){c1.forEach(([x,y])=>P(x,y,A));c2.forEach(([x,y])=>P(x,y,B));P(180,60,B);P(230,170,A);L(200,20,200,200,O,2.5,"6 4");T(115,35,"salary ≤ 55 → 0");T(305,35,"salary > 55 → 1")}
+if(k=="knn"){c1.forEach(([x,y])=>P(x+60,y-20,A));c2.forEach(([x,y])=>P(x-60,y+60,B));P(215,125,O,9);R(215,125,60,O,"5 4");T(215,222,"New point joins the majority")}
+if(k=="kmeans"||k=="hier"){c1.forEach(([x,y])=>P(x,y,A));c2.forEach(([x,y])=>P(x,y,B));if(k=="kmeans"){R(77,155,10,O);R(321,65,10,O)}else{R(77,155,48,A,"5 4");R(321,63,52,B,"5 4");R(200,110,190,O,"3 6")}}
+if(k=="pca"){for(let i=0;i<15;i++)P(60+i*22,180-i*9+((i*37)%30-15),A,4);L(40,190,390,40,O,3);L(190,70,230,150,B,2.5);T(380,32,"PC1");T(245,160,"PC2")}
+if(k=="apriori"){[["Support",.5],["Confidence",1],["Lift",1.33]].forEach(([n,v],i)=>{const h=v*110,x=70+i*115;s.push(`<rect x="${x}" y="${200-h}" width="70" height="${h}" rx="8" fill="${i%2?B:A}"/>`);T(x+35,218,n);T(x+35,192-h,v)})}
+return `<svg viewBox="0 0 420 232" style="width:100%;max-width:520px;display:block;margin:auto">${s.join("")}</svg>`}
+const done=new Set();try{JSON.parse(localStorage.getItem('mlnb')||'[]').forEach(x=>done.add(x))}catch(e){}
+const COL=['var(--ac)','var(--ac2)','#f39c12','#e84393'];
+const sv=s=>`<svg viewBox='0 0 420 200' style='width:100%;max-width:520px;display:block;margin:8px auto 0'>${s}</svg>`;
+const ci=(x,y,c,r=5)=>`<circle cx='${x}' cy='${y}' r='${r}' fill='${c}'/>`;
+const ln=(a,b,c,d,col,w=2,da='')=>`<line x1='${a}' y1='${b}' x2='${c}' y2='${d}' stroke='${col}' stroke-width='${w}' stroke-dasharray='${da}'/>`;
+function demo(e,cs,rd){e.innerHTML=cs.map(([n,l,a,b,s,v])=>`<div class='ctl'><label>${l}: <b id='v${n}'>${v}</b></label><input type='range' id='i${n}' min='${a}' max='${b}' step='${s}' value='${v}'></div>`).join('')+'<div id="dout"></div>';const up=()=>{const v={};cs.forEach(([n])=>{v[n]=+e.querySelector('#i'+n).value;e.querySelector('#v'+n).textContent=v[n]});e.querySelector('#dout').innerHTML=rd(v)};e.querySelectorAll('input').forEach(i=>i.oninput=up);up()}
+const D={};
+D.linear=e=>demo(e,[['h','Hours studied',0,10,0.5,3]],v=>{const y=8.5*v.h+26.7,X=h=>30+h*36,Y=m=>190-m*1.4;return sv([[1,35],[2,45],[3,50],[4,62],[5,70]].map(p=>ci(X(p[0]),Y(p[1]),COL[0])).join('')+ln(X(0),Y(26.7),X(10),Y(111.7),COL[1],3)+ci(X(v.h),Y(y),COL[2],8))+`<p>Predicted marks: <b>${y.toFixed(1)}</b></p>`});
+D.logistic=e=>demo(e,[['h','Hours studied',0,7,0.1,3.5]],v=>{const f=h=>1/(1+Math.exp(-1.6*(h-3.5))),X=h=>30+h*52,Y=p=>190-p*160;let d='';for(let h=0;h<=7;h+=0.2)d+=(d?'L':'M')+X(h)+' '+Y(f(h));const p=f(v.h);return sv(`<path d='${d}' fill='none' stroke='${COL[1]}' stroke-width='3'/>`+ln(30,Y(.5),400,Y(.5),COL[2],1,'5 4')+ci(X(v.h),Y(p),COL[2],8))+`<p>P(pass) = <b>${(p*100).toFixed(0)}%</b> → <b>${p>=.5?'Pass':'Fail'}</b></p>`});
+D.tree=e=>demo(e,[['a','Age',18,60,1,30],['s','Salary (k)',20,100,1,70]],v=>{const b=v.s>55;return `<p>Is salary > 55? <b>${b?'Yes':'No'}</b> → Prediction: <b>${b?'Will buy 📱':'Will not buy'}</b></p><p style='color:var(--mu);font-size:.9rem'>Age is ignored by this small tree. Only the best splits survive.</p>`});
+const KA=[[1,2],[2,1],[2,3],[3,2],[4,4]],KB=[[7,7],[8,6],[8,8],[9,7],[6,5]];
+D.knn=e=>demo(e,[['k','K',1,5,1,3],['x','New point x',0,10,0.5,5],['y','New point y',0,10,0.5,5]],v=>{const X=a=>30+a*36,Y=a=>190-a*17,all=KA.map(p=>[p,0]).concat(KB.map(p=>[p,1])).map(([p,c])=>({p,c,d:Math.hypot(p[0]-v.x,p[1]-v.y)})).sort((a,b)=>a.d-b.d),nn=all.slice(0,v.k),b=nn.filter(n=>n.c).length;return sv(all.map(n=>ci(X(n.p[0]),Y(n.p[1]),COL[n.c])).join('')+nn.map(n=>ln(X(v.x),Y(v.y),X(n.p[0]),Y(n.p[1]),COL[2],1.5,'4 3')).join('')+ci(X(v.x),Y(v.y),COL[2],9))+`<p>Votes: Class A = ${v.k-b}, Class B = ${b} → <b>Class ${b*2>v.k?'B':'A'}</b></p>`});
+const KP=[[1,1],[1.5,2],[2,1.2],[1.2,2.5],[6,6],[6.5,7],[7,6.2],[5.8,7.2],[1,8],[1.5,9],[2,8.3],[2.2,9.1]];
+D.kmeans=e=>demo(e,[['k','K (clusters)',1,4,1,3]],v=>{let c=[0,4,8,5].slice(0,v.k).map(i=>KP[i].slice()),lb=[];for(let t=0;t<10;t++){lb=KP.map(p=>c.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1])).reduce((m,d,i,a)=>d<a[m]?i:m,0));c=c.map((q,i)=>{const m=KP.filter((p,j)=>lb[j]===i);return m.length?[m.reduce((s,p)=>s+p[0],0)/m.length,m.reduce((s,p)=>s+p[1],0)/m.length]:q})}const X=a=>30+a*40,Y=a=>190-a*19,w=KP.reduce((s,p,j)=>s+Math.hypot(p[0]-c[lb[j]][0],p[1]-c[lb[j]][1])**2,0);return sv(KP.map((p,j)=>ci(X(p[0]),Y(p[1]),COL[lb[j]])).join('')+c.map(q=>`<circle cx='${X(q[0])}' cy='${Y(q[1])}' r='11' fill='none' stroke='#888' stroke-width='3'/>`).join(''))+`<p>WCSS (error): <b>${w.toFixed(1)}</b>. Try K = 1 to 4 and watch it drop; the elbow is at 3.</p>`});
+const HP=[1,1.5,2,6,6.5,9,9.4,9.8];
+D.hier=e=>demo(e,[['c','Cut distance',0.2,5,0.1,2]],v=>{let g=0,s='';HP.forEach((p,i)=>{if(i&&p-HP[i-1]>v.c)g++;s+=ci(20+p*38,100,COL[g%4],10)});return sv(ln(20,100,400,100,'#888',1)+s)+`<p>Cutting at distance ${v.c} gives <b>${g+1}</b> cluster${g?'s':''}. Small cut = many clusters, big cut = one.</p>`});
+const PP=[...Array(15).keys()].map(i=>[60+i*22,180-i*9+((i*37)%30-15)]);
+D.pca=e=>demo(e,[['a','Axis angle (°)',0,180,5,0]],v=>{const mx=PP.reduce((s,p)=>s+p[0],0)/15,my=PP.reduce((s,p)=>s+p[1],0)/15,r=v.a*Math.PI/180,dx=Math.cos(r),dy=Math.sin(r),vr=PP.reduce((s,p)=>s+((p[0]-mx)*dx+(p[1]-my)*dy)**2,0),tot=PP.reduce((s,p)=>s+(p[0]-mx)**2+(p[1]-my)**2,0);return sv(PP.map(p=>ci(p[0],p[1],COL[0],4)).join('')+ln(mx-dx*200,my-dy*200,mx+dx*200,my+dy*200,COL[2],3))+`<p>Variance kept by this axis: <b>${(vr/tot*100).toFixed(0)}%</b>. Rotate to find the maximum; that is PC1.</p>`});
+const AR=[['butter → bread',.5,1,1.33],['bread → butter',.5,.67,1.33],['milk → bread',.5,.67,.89],['bread → milk',.5,.67,.89],['butter → milk',.25,.5,.67],['milk → butter',.25,.33,.67]];
+D.apriori=e=>demo(e,[['s','Min support',0.1,1,0.05,0.25],['c','Min confidence',0.1,1,0.05,0.6]],v=>{const r=AR.filter(a=>a[1]>=v.s&&a[2]>=v.c);return `<p>Baskets: {bread, butter} {bread, milk} {bread, butter, milk} {milk}</p>`+(r.length?`<table style='width:100%;border-collapse:collapse'><tr><th align=left>Rule</th><th>Support</th><th>Conf.</th><th>Lift</th></tr>`+r.map(a=>`<tr><td>${a[0]}</td><td align=center>${a[1]}</td><td align=center>${a[2]}</td><td align=center>${a[3]}${a[3]>1?' ✅':''}</td></tr>`).join('')+'</table>':`<p><b>No rules pass.</b> Lower the thresholds.</p>`)});
+const Q={linear:[['Linear regression predicts…',['A category','A number','A cluster'],1],['The usual loss it minimises is…',['MSE','Gini','Lift'],0]],logistic:[['Which function outputs a probability?',['ReLU','Sigmoid','Linear'],1],['Logistic regression is used for…',['Classification','Clustering','Compression'],0]],tree:[['Which measures impurity?',['Gini','Lift','WCSS'],0],['Very deep trees tend to…',['Underfit','Overfit','Stay the same'],1]],knn:[['KNN is called lazy because…',['It is slow to code','It does no training','It ignores data'],1],['Before KNN you should…',['Scale features','Drop labels','Add noise'],0]],kmeans:[['K-Means is…',['Supervised','Unsupervised','Reinforcement'],1],['A method to choose K is…',['Elbow','Lift','Sigmoid'],0]],hier:[['The tree diagram is called a…',['Dendrogram','Histogram','Scatter plot'],0],['Do you need K upfront?',['Yes','No'],1]],pca:[['PCA keeps the axes with…',['Maximum variance','Minimum variance','Most labels'],0],['Should data be scaled before PCA?',['Yes','No'],0]],apriori:[['Lift > 1 means…',['Items are independent','Items occur together more than chance','The rule is wrong'],1],['Support is…',['P(A and B)','P(B given A)','P(A) / P(B)'],0]]};
+function quiz(e,qs){let sc=0,n=0;e.innerHTML=qs.map((q,i)=>`<div class='qq'><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<button data-q='${i}' data-o='${j}'>${o}</button>`).join('')}</div>`).join('')+`<p id='qs'></p>`;e.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.q,j=+b.dataset.o,g=e.querySelectorAll(`button[data-q='${i}']`);if(g[0].disabled)return;g.forEach(x=>x.disabled=true);g[qs[i][2]].classList.add('ok');if(j!==qs[i][2])b.classList.add('no');else sc++;n++;if(n===qs.length)e.querySelector('#qs').textContent='Score: '+sc+' / '+n+(sc===n?' 🎉':'. Review and try again!')})}
+function prog(){T.forEach(t=>{document.getElementById('n-'+t.id).dataset.d=''});document.querySelector('nav p').textContent='my study notes on machine learning'}
+function boot(t){D[t.id](document.getElementById('demo'));quiz(document.getElementById('quiz'),Q[t.id]);const b=document.getElementById('dn')||document.createElement('button'),st=()=>{b.textContent=done.has(t.id)?'✓ Learned (tap to undo)':'Mark this topic as learned';b.classList.toggle('on',done.has(t.id));prog()};b.onclick=()=>{done.has(t.id)?done.delete(t.id):done.add(t.id);try{localStorage.setItem('mlnb',JSON.stringify([...done]))}catch(e){}st()};st();if(!document.querySelector('.th')){const h=document.createElement('button');h.className='th';h.textContent='🌓';h.onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};document.body.appendChild(h)}}
+const RS={linear:`Riya, a property agent in Mumbai, noticed that bigger flats closer to the station cost more. She wrote down 50 past sales (area, bedrooms, distance) and fitted a line through them. Now, when a client asks about a 650 sq ft flat 1 km from the station, she plugs in the numbers and quotes a fair price in seconds instead of guessing.`,logistic:`Arjun sits at a bank’s loan desk where hundreds of applications arrive every day. A logistic model reads income, age and credit score and says “82% chance of repayment” for one applicant and “31%” for another. He approves the first and asks the second for a guarantor, so every decision is backed by a probability.`,tree:`Dr. Meera runs a small clinic in flu season. She follows a flowchart: fever above 38°C? Yes. Cough? Yes. Body ache? Yes. Likely flu, so send for a test. A decision tree learned this exact chain from thousands of past patients, so even a new nurse can triage patients the same way.`,knn:`Sana opens a music app and plays three indie songs. The app finds the 5 listeners whose history is closest to hers and sees that most of them loved one new album. It recommends that album to Sana. It is the same as asking friends with similar taste what to listen to next.`,kmeans:`A Mumbai mall has 10,000 shoppers and one marketing budget. Using income and spending score, K-Means splits them into three groups: budget savers, regular families and big spenders. The mall sends coupons to the first, family bundles to the second and VIP previews to the third, and nobody had to label the groups by hand.`,hier:`Kabir, a biologist, has DNA data for 20 bird species. Hierarchical clustering first joins the two most similar sparrows, then pairs them with finches, and keeps merging until a family-tree diagram appears. He cuts the tree at one height and finds three clear bird families.`,pca:`A fitness-watch company records 60 measurements per user: steps, heart rate, sleep stages and more. Many of them move together. PCA squeezes them into 3 “super-scores” such as activity, recovery and stress that keep about 90% of the information, so the dashboard is simple and the models run faster.`,apriori:`At a Pune supermarket, the manager studies 50,000 bills. The rules show that people who buy pasta often buy pasta sauce and cheese too. She puts the three together on one shelf and launches a combo offer, and sales of all three go up. This is the classic market-basket win.`};
+const RC={linear:[`Predicts a <b>number</b> using a straight line`,`Formula: y = b0 + b1·x`,`Minimises squared error (MSE)`,`Watch out for outliers`],logistic:[`Predicts a <b>class</b> through a probability`,`Sigmoid squeezes any score into 0 to 1`,`Threshold (often 0.5) decides the label`,`Evaluate with precision, recall and F1`],tree:[`Splits data with <b>if-else questions</b>`,`Gini or entropy picks the best split`,`Easy to read but overfits when deep`,`Ensembles (Random Forest) fix this`],knn:[`Classifies by a <b>vote of the K closest points</b>`,`No training, but slow predictions`,`Scale features first`,`Pick K with cross-validation`],kmeans:[`Groups <b>unlabeled</b> data into K clusters`,`Assign points, move centroids, repeat`,`Choose K with the elbow method`,`Likes round, similar-sized clusters`],hier:[`Builds a <b>dendrogram</b> of nested clusters`,`Merges the closest clusters step by step`,`Cut the tree to get any number of clusters`,`Slow on big datasets`],pca:[`Reduces features while keeping <b>maximum variance</b>`,`Uses eigenvectors of the covariance matrix`,`Standardise data first`,`Components are less interpretable`],apriori:[`Finds <b>items bought together</b>`,`Support, confidence and lift measure a rule`,`Lift above 1 means a real link`,`Tune min support to control the number of rules`]};
+const RS2={
+linear:`An ice-cream seller notices that the hotter the day, the more cones he sells: 30°C sells 50 cones, 35°C sells 80 and 40°C sells 110. He draws a straight line through these points. Tomorrow is 38°C, so he reads the line and stocks about 98 cones.`,
+logistic:`A teacher notices that students who study more usually pass. Rohan studies 5 hours a day. Instead of just saying “pass” or “fail”, the model says “there is an 82% chance Rohan passes”. More study hours push the chance closer to 100%.`,
+tree:`You decide whether to play cricket today by asking simple questions. Is it raining? If yes, stay home. If no, is the ground dry? If yes, play. Each question splits the days into “play” and “don’t play”, just like a decision tree.`,
+knn:`Aman is new in class and wants to pick a sport. He looks at his 3 nearest friends: 2 play cricket and 1 plays football. Majority wins, so Aman joins cricket. KNN works exactly like this: ask your closest neighbours and follow the majority.`,
+kmeans:`A teacher wants to make 2 study groups from 6 students using their Maths and Science marks. Students with similar marks are put together, and the group’s average marks act as its centre. No one tells the teacher the groups in advance; they appear from the data.`,
+hier:`Think of a fruit family tree. Apple and pear are very similar, so they join first. Mango is different, so it joins the apple-pear group later. Keep joining the closest groups and you get a tree that shows how similar everything is.`,
+pca:`A school report card has 10 subject marks, but many move together (a student good at Maths is often good at Physics). PCA squeezes the 10 marks into 2 simple scores, such as “science skill” and “language skill”, without losing much information.`,
+apriori:`A tea stall owner checks 100 bills and sees that people who buy tea often buy biscuits too. So he keeps biscuits right next to the tea counter and offers a tea + biscuit combo. That “tea → biscuit” pattern is an association rule.`};
+const M2={
+linear:`General:  y = b0 + b1·x
+Slope b1 = (80 − 50) / (35 − 30) = 6
+Intercept b0 = 50 − 6·30 = −130
+Predict at 38°C: y = −130 + 6·38 = 98 cones`,
+logistic:`General:  P = 1 / (1 + e^−z),  z = b0 + b1·x
+z = −6 + 1.5·5 = 1.5
+P = 1 / (1 + e^−1.5) = 1 / 1.223 = 0.82 → 82%`,
+tree:`General:  Gini = 1 − Σ p²
+Before: 6 play, 4 don’t → Gini = 1 − 0.6² − 0.4² = 0.48
+After “Raining?”: both groups are pure → Gini = 0
+Gain = 0.48 − 0 = 0.48 (a perfect split)`,
+knn:`General:  d = √[(x2 − x1)² + (y2 − y1)²]
+Example: points (2,3) and (5,7)
+d = √(3² + 4²) = √25 = 5
+K = 3 neighbours: 2 cricket vs 1 football → cricket`,
+kmeans:`General:  centre μ = (sum of points) / (number of points)
+Students (80,85), (90,95), (85,90)
+μ = ((80+90+85)/3 , (85+95+90)/3) = (85, 90)
+Distance of (88,92) to μ = √(3² + 2²) = 3.6`,
+hier:`General (average link):  d(A,B) = mean of all pair distances
+d(apple,pear) = 2, d(apple,mango) = 6, d(pear,mango) = 8
+Merge apple + pear first (smallest = 2)
+d({apple,pear}, mango) = (6 + 8) / 2 = 7`,
+pca:`General:  Z = X · W,   variance kept = (λ1 + λ2) / (λ1 + … + λ10)
+Say total variance = 10 and λ1 = 6, λ2 = 2
+Kept = (6 + 2) / 10 = 0.80 → 80% of the information`,
+apriori:`100 bills: tea = 40, biscuit = 30, tea + biscuit = 20
+Support = 20 / 100 = 0.20
+Confidence = 20 / 40 = 0.50
+Lift = 0.50 / (30/100) = 1.67  (> 1, so they go together)`};
+const TG={linear:'Predict a number using a straight line.',logistic:'Predict Yes or No using probability.',tree:'Make decisions by asking simple questions.',knn:'Decide by looking at the closest neighbours.',kmeans:'Group similar data into clusters.',hier:'Build a family tree of similar data.',pca:'Reduce many features into a few important ones.',apriori:'Find items that are often bought together.'};
+T.forEach(t=>t.t=TG[t.id]);
+const W2={
+linear:[`Linear Regression is a Machine Learning algorithm used to predict numerical values, such as marks, house prices, sales, or delivery time.`,`It finds a straight line that best represents the relationship between input data and the result we want to predict.`],
+logistic:[`Logistic Regression is a Machine Learning algorithm used to predict a category, such as Pass or Fail, Spam or Not Spam, Yes or No.`,`Instead of giving a plain answer, it first calculates a probability between 0 and 1 and then decides the class.`],
+tree:[`A Decision Tree is a Machine Learning algorithm that makes decisions by asking a series of simple yes or no questions.`,`It looks like a flowchart, where each question splits the data until a final answer is reached.`],
+knn:[`K-Nearest Neighbors (KNN) is a Machine Learning algorithm that predicts the answer for a new item by looking at the items most similar to it.`,`It works on a simple idea: things that are close to each other are usually alike.`],
+kmeans:[`K-Means Clustering is a Machine Learning algorithm that groups similar data into K clusters without needing any labels.`,`It is used when we do not know the groups in advance and want the data to reveal them.`],
+hier:[`Hierarchical Clustering is a Machine Learning algorithm that groups data step by step and shows the result as a tree called a dendrogram.`,`Unlike K-Means, we do not have to decide the number of groups in advance.`],
+pca:[`Principal Component Analysis (PCA) is a Machine Learning technique that reduces the number of features in data while keeping the most important information.`,`It is mainly used to simplify data, remove repetition and make it easier to visualise.`],
+apriori:[`Association Rule Learning is a Machine Learning technique that finds relationships between items that occur together, such as products bought in the same bill.`,`Apriori is the most popular algorithm for it, and the result is written as a rule like “If tea, then biscuits”.`]};
+const H2={
+linear:[`Suppose you want to predict your exam marks based on the number of hours you study.`,[`Collect data about study hours and marks.`,`The algorithm finds a line that best fits the data.`,`It learns how study hours relate to marks.`,`Enter a new number of study hours to predict the expected marks.`],`Linear Regression learns from previous data to predict a number for new data.`],
+logistic:[`Suppose you want to predict whether a student will pass based on the number of hours studied.`,[`Collect data about study hours and results (Pass or Fail).`,`The algorithm learns how study hours affect the chance of passing.`,`It converts the result into a probability using an S-shaped curve.`,`If the probability is above 0.5 the answer is Pass; otherwise it is Fail.`],`Logistic Regression predicts the chance of something happening and turns it into a Yes or No answer.`],
+tree:[`Suppose you want to decide whether to play cricket today.`,[`Collect data about the weather and whether people played.`,`The algorithm picks the best question first, such as “Is it raining?”`,`It splits the data into groups based on the answer.`,`It keeps asking questions until each group gives a clear answer.`],`A Decision Tree learns the best questions to ask and follows them to reach a decision.`],
+knn:[`Suppose a new student wants to choose a sport, and you check what his closest friends play.`,[`Store the data of all existing students and their sports.`,`Choose a number K, for example 3.`,`Find the K students most similar to the new student.`,`The most common sport among them becomes the prediction.`],`KNN asks your nearest neighbours and follows the majority.`],
+kmeans:[`Suppose a teacher wants to divide students into 2 groups based on their Maths and Science marks.`,[`Choose the number of groups K (here, 2).`,`Place K centres randomly in the data.`,`Assign every student to the nearest centre.`,`Move each centre to the average of its group and repeat until nothing changes.`],`K-Means keeps adjusting group centres until similar data ends up together.`],
+hier:[`Suppose you want to group fruits based on how similar they are.`,[`Start with every fruit as its own group.`,`Find the two most similar groups and join them (for example, apple and pear).`,`Repeat until all fruits are in one big group.`,`Cut the tree at any level to get the number of groups you want.`],`Hierarchical Clustering joins the most similar items first and builds a tree of groups.`],
+pca:[`Suppose a report card has 10 subject marks, and many of them move together.`,[`Collect the data and scale it so all features are comparable.`,`Find the directions in which the data varies the most.`,`Keep only the top few directions, called principal components.`,`Convert the original data into these fewer new features.`],`PCA squeezes many features into a few smart ones without losing much information.`],
+apriori:[`Suppose a tea stall owner wants to know which items customers buy together.`,[`Collect many bills and list the items in each.`,`Find items that appear together frequently (support).`,`Create rules and check how often they are true (confidence).`,`Keep the strong rules, where lift is greater than 1, such as tea → biscuits.`],`Association rules find hidden “bought together” patterns in past data.`]};
+const AP={
+linear:[`<b>Real estate:</b> estimating house and rent prices`,`<b>Business:</b> forecasting sales and revenue`,`<b>Healthcare:</b> relating dosage or age to blood pressure`,`<b>Finance:</b> predicting stock trends and risk`,`<b>Agriculture:</b> estimating crop yield from rainfall`],
+logistic:[`<b>Email:</b> spam or not spam`,`<b>Banking:</b> loan default and fraud detection`,`<b>Healthcare:</b> disease present or not`,`<b>Marketing:</b> will a customer click or churn?`,`<b>Education:</b> pass or fail prediction`],
+tree:[`<b>Banking:</b> credit approval rules`,`<b>Healthcare:</b> diagnosis and triage flowcharts`,`<b>Retail:</b> customer purchase prediction`,`<b>Telecom:</b> churn analysis`,`<b>Ensembles:</b> the base of Random Forest and XGBoost`],
+knn:[`<b>Recommendations:</b> movies, music and products`,`<b>Image recognition:</b> handwritten digit classification`,`<b>Healthcare:</b> finding similar patient cases`,`<b>Security:</b> anomaly and intrusion detection`,`<b>Finance:</b> credit scoring by similar customers`],
+kmeans:[`<b>Marketing:</b> customer segmentation`,`<b>Image processing:</b> colour compression`,`<b>Documents:</b> grouping news or articles by topic`,`<b>Retail:</b> store and product grouping`,`<b>Security:</b> detecting unusual behaviour`],
+hier:[`<b>Biology:</b> gene and species family trees`,`<b>Social networks:</b> finding communities`,`<b>Documents:</b> organising text into topic trees`,`<b>Marketing:</b> nested customer segments`,`<b>Medicine:</b> grouping similar patients`],
+pca:[`<b>Data visualisation:</b> plotting many features in 2D`,`<b>Image compression:</b> reducing pixel data`,`<b>Face recognition:</b> eigenfaces`,`<b>Finance:</b> compressing correlated indicators`,`<b>ML pipelines:</b> speeding up training and removing noise`],
+apriori:[`<b>Retail:</b> market-basket analysis and store layout`,`<b>E-commerce:</b> “frequently bought together”`,`<b>Healthcare:</b> symptoms and diseases that co-occur`,`<b>Web:</b> pages visited together`,`<b>Banking:</b> products customers hold together`]};
+const M={
+linear:`Price (₹ lakh) = b0 + b1·area + b2·bedrooms + b3·distance
+Price = 20 + 0.05·650 + 8·2 − 1.5·1 = 67.0 lakh`,
+logistic:`z = −5 + 0.00004·income + 0.006·score
+z = −5 + 0.00004·60000 + 0.006·690 = 1.54
+P(repay) = 1 / (1 + e^−1.54) = 0.82 → 82%`,
+tree:`Entropy(parent: 6 flu, 4 not) = −0.6·log₂0.6 − 0.4·log₂0.4 = 0.971
+Split "Fever > 38°C": left 0.722, right 0.971
+Gain = 0.971 − (0.5·0.722 + 0.5·0.971) = 0.124`,
+knn:`Sana = (5, 3, 4), Listener B = (4, 3, 5)
+d = √[(5−4)² + (3−3)² + (4−5)²] = √2 = 1.41
+Pick the K smallest d → majority vote → recommend`,
+kmeans:`Shopper (85, 90), centre (80, 88): d = √(5² + 2²) = 5.39
+New centre μ = ((85+78+77)/3 , (90+88+86)/3) = (80, 88)`,
+hier:`d(A,B) = 3, d(A,C) = 7, d(B,C) = 9
+Merge A and B first (smallest d)
+d({A,B}, C) = (7 + 9) / 2 = 8   (average link)`,
+pca:`Z (n×3) = X (n×60) · W (60×3)
+Variance kept = (λ1 + λ2 + λ3) / (λ1 + … + λ60) = 0.90`,
+apriori:`50,000 bills: pasta+sauce = 8,000, all three = 5,000, cheese = 12,500
+Support = 5000/50000 = 0.10
+Confidence = 5000/8000 = 0.625
+Lift = 0.625 / (12500/50000) = 2.5`};
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+const hm=document.createElement('a');hm.id='n-home';hm.innerHTML='<span>🏠</span>Home';hm.onclick=home;nav.appendChild(hm);
+T.forEach(t=>{const a=document.createElement("a");a.id="n-"+t.id;a.innerHTML="<span>"+t.ic+"</span>"+t.n;a.onclick=()=>show(t.id);nav.appendChild(a)});
+function home(){
+ try{history.replaceState(null,'','#')}catch(e){}
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.id==='n-home'));
+ const g={linear:'Supervised',logistic:'Supervised',tree:'Supervised',knn:'Supervised',kmeans:'Unsupervised',hier:'Unsupervised',pca:'Unsupervised',apriori:'Rule Mining'};
+ main.innerHTML=`<div class='cover'><small>Study Notes · Machine Learning</small><h1>My ML Notebook</h1><p class='tag'>8 algorithms · concept → formula → code → output</p></div><h2 class='toc'>Contents</h2><div class='grid'>`+T.map((t,i)=>`<a class='note' data-id='${t.id}'><span class='no'>${i+1}</span><b>${t.ic} ${t.n}</b><em>${t.t}</em><span class='chip'>${g[t.id]}</span></a>`).join('')+`</div><section class='how'><h3><i>✏️</i>What’s inside every topic</h3><p>What it is · How it works · Applications · Think of it like this · Formula · Real-life example · Python code and output · Graph · Live demo · Advantages and limitations · Quiz</p></section>`;
+ main.querySelectorAll('.note').forEach(a=>a.onclick=()=>show(a.dataset.id));
+ if(!document.querySelector('.th')){const h=document.createElement('button');h.className='th';h.textContent='🌓';h.onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};document.body.appendChild(h)}
+ window.scrollTo(0,0)}
+function show(id){
+ if(!T.some(x=>x.id===id)){home();return}const t=T.find(x=>x.id===id);
+ try{history.replaceState(null,"","#"+t.id)}catch(e){}
+ nav.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.id==="n-"+t.id));
+ const i=T.indexOf(t);
+ let h='<div class="hero"><small>Blog '+(i+1)+' of '+T.length+'</small><h2>'+t.ic+' '+t.n+'</h2><p>'+t.t+'</p></div>';
+ S.forEach(([k,ic,l])=>{
+  let b;
+  if(k==="f")b='<div class="fm">'+t.f+'</div>';
+  else if(k==="c"||k==="o"){b='<pre class="'+(k==="o"?"out":"")+'"></pre>'}
+  else if(k==='w')b=W2[t.id].map(v=>'<p>'+v+'</p>').join('');else if(k==='h')b='<p>'+H2[t.id][0]+'</p><ol>'+H2[t.id][1].map(v=>'<li>'+v+'</li>').join('')+'</ol><p class="sw"><b>In simple words:</b> '+H2[t.id][2]+'</p>';else if(k==='p')b='<ul>'+AP[t.id].map(v=>'<li>'+v+'</li>').join('')+'</ul>';else b='<p>'+(k==='r'?RS2[t.id]:t[k])+'</p>';
+  h+='<section><h3><i>'+ic+'</i>'+(k==='w'?'What is '+t.n+'?':l)+'</h3>'+b+'</section>';if(k==='r')h+='<section><h3><i>🧮</i>Formula Used in This Example</h3><div class="fm">'+M2[t.id]+'</div></section>';if(k==='k')h+='<section><h3><i>🔁</i>Quick Recap</h3><ul>'+RC[t.id].map(v=>'<li>'+v+'</li>').join('')+'</ul></section>';
+ });
+ const x=X[t.id],li=a=>"<ul>"+a.map(v=>"<li>"+v+"</li>").join("")+"</ul>";
+ h+='<section><h3><i>📊</i>Visual: See It on a Graph</h3>'+G(t.id)+'<div class="cap">'+x.cap+'</div></section>';
+ h+='<section><h3><i>🎮</i>Try It Live: Play With It</h3><div id="demo"></div></section>';
+ h+='<section><div class="two"><div class="pro"><h4>👍 Advantages</h4>'+li(x.pr)+'</div><div class="con"><h4>⚠️ Limitations</h4>'+li(x.co)+'</div></div></section>';
+ h+='<section><h3><i>🎓</i>Pro Tips and Best Practices</h3>'+li(x.ti)+'</section>';
+ h+='<section><h3><i>🧠</i>Quick Quiz</h3><div id="quiz"></div></section>';
+ h+='<div class="pn">'+(i>0?'<button onclick="show(\''+T[i-1].id+'\')">← '+T[i-1].n+'</button>':'')+(i<T.length-1?'<button onclick="show(\''+T[i+1].id+'\')">'+T[i+1].n+' →</button>':'')+'</div>';
+ main.innerHTML=h;
+ const pres=main.querySelectorAll("pre");pres[0].textContent=t.c;pres[1].textContent=t.o;
+ window.scrollTo(0,0);boot(t);
+}
+show((location.hash||"").slice(1));
+</script></body></html>
